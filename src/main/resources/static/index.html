@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spring Boot WebSocket Chat</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+
+</head>
+
+<body>
+ <div class="container">
+
+    <!-- JOIN PAGE -->
+
+    <div class="join-page" id="joinPage">
+
+      <h1>Realtime Chat</h1>
+
+      <input 
+        type="text"
+        id="username"
+        placeholder="Enter your name"
+      >
+
+      <button onclick="joinChat()">
+        Join Chat
+      </button>
+
+    </div>
+
+    <!-- CHAT PAGE -->
+
+    <div class="chat-page" id="chatPage">
+
+      <div class="chat-header">
+        Live Chat Room
+      </div>
+
+      <div class="chat-box" id="chatBox"></div>
+
+      <div class="chat-input">
+
+        <input 
+          type="text"
+          id="messageInput"
+          placeholder="Type a message..."
+        >
+
+        <button class="send-btn" onclick="sendMessage()">
+          Send
+        </button>
+
+        <button class="leave-btn" onclick="leaveChat()">
+          Leave
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script src="/js/main.js"></script>
+
+</body>
+
+</html>

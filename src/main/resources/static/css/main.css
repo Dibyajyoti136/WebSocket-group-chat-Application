@@ -1,0 +1,263 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#0f172a,#1e3a8a,#2563eb,#38bdf8);
+  background-size:400% 400%;
+  animation:bgMove 10s ease infinite;
+  overflow:hidden;
+}
+
+@keyframes bgMove{
+  0%{
+    background-position:0% 50%;
+  }
+  50%{
+    background-position:100% 50%;
+  }
+  100%{
+    background-position:0% 50%;
+  }
+}
+
+.container{
+  width:400px;
+  height:650px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4);
+  position:relative;
+  animation:containerPop 1s ease;
+}
+
+@keyframes containerPop{
+  from{
+    transform:scale(0.7);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+/* JOIN PAGE */
+
+.join-page{
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:25px;
+  padding:30px;
+  animation:fadeIn 1s ease;
+}
+
+.join-page h1{
+  color:white;
+  font-size:40px;
+  text-shadow:0 0 15px rgba(255,255,255,0.7);
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-10px);
+  }
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+.join-page input{
+  width:100%;
+  padding:16px;
+  border:none;
+  outline:none;
+  border-radius:12px;
+  font-size:16px;
+  background:rgba(255,255,255,0.2);
+  color:white;
+  backdrop-filter:blur(10px);
+}
+
+.join-page input::placeholder{
+  color:#e2e8f0;
+}
+
+.join-page button{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:12px;
+  background:#2563eb;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.join-page button:hover{
+  transform:scale(1.05);
+  background:#1d4ed8;
+  box-shadow:0 0 20px #3b82f6;
+}
+
+/* CHAT PAGE */
+
+.chat-page{
+  width:100%;
+  height:100%;
+  display:none;
+  flex-direction:column;
+}
+
+.chat-header{
+  padding:20px;
+  text-align:center;
+  font-size:24px;
+  font-weight:bold;
+  color:white;
+  background:rgba(37,99,235,0.8);
+  backdrop-filter:blur(10px);
+  letter-spacing:1px;
+}
+
+.chat-box{
+  flex:1;
+  padding:15px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  background:rgba(255,255,255,0.08);
+}
+
+.chat-box::-webkit-scrollbar{
+  width:6px;
+}
+
+.chat-box::-webkit-scrollbar-thumb{
+  background:#60a5fa;
+  border-radius:10px;
+}
+
+.message{
+  max-width:75%;
+  padding:14px;
+  border-radius:15px;
+  animation:messagePop 0.3s ease;
+  word-wrap:break-word;
+}
+
+@keyframes messagePop{
+  from{
+    opacity:0;
+    transform:translateY(20px) scale(0.8);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.sent{
+  align-self:flex-start;
+  background:#2563eb;
+  color:white;
+  border-bottom-right-radius:4px;
+  box-shadow:0 4px 10px rgba(37,99,235,0.4);
+}
+
+.received{
+  align-self:flex-start;
+  background:white;
+  color:black;
+  border-bottom-left-radius:4px;
+}
+
+.system{
+  align-self:center;
+  background:rgba(255,255,255,0.25);
+  color:white;
+  padding:10px 18px;
+  border-radius:20px;
+  font-size:14px;
+  animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+  }
+  to{
+    opacity:1;
+  }
+}
+
+.chat-input{
+  display:flex;
+  gap:10px;
+  padding:15px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+}
+
+.chat-input input{
+  flex:1;
+  padding:14px;
+  border:none;
+  outline:none;
+  border-radius:12px;
+  background:rgba(255,255,255,0.2);
+  color:white;
+  font-size:15px;
+}
+
+.chat-input input::placeholder{
+  color:#e2e8f0;
+}
+
+.chat-input button{
+  padding:14px 18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  color:white;
+  font-size:15px;
+  transition:0.3s;
+}
+
+.send-btn{
+  background:#2563eb;
+}
+
+.send-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 5px 15px rgba(37,99,235,0.5);
+}
+
+.leave-btn{
+  background:#ef4444;
+}
+
+.leave-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 5px 15px rgba(239,68,68,0.5);
+}
